@@ -1,6 +1,7 @@
 import {
   ArrowDownRight,
   ArrowUpRight,
+  CalendarDays,
   Download,
   Mail,
 } from 'lucide-react';
@@ -59,6 +60,15 @@ export default function Home() {
           </a>
           <a href="/Dogukan_Soysal_CV.pdf" download aria-label="Download résumé">
             <Download aria-hidden="true" size={16} /> <span>Résumé</span>
+          </a>
+          <a
+            className="schedule-action"
+            href="https://calendar.app.google/rQyUUNofjUJnopXa8"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Schedule a call with Doğukan Soysal"
+          >
+            <CalendarDays aria-hidden="true" size={16} /> <span>Let&apos;s chat</span>
           </a>
         </div>
       </header>
@@ -256,13 +266,23 @@ export default function Home() {
             <span /> Start a conversation
           </p>
           <h2>Have a game in mind?</h2>
-          <a
-            className="footer-email"
-            href="mailto:dogukansoysal97@gmail.com"
-          >
-            dogukansoysal97@gmail.com{' '}
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+          <div className="footer-actions">
+            <a
+              className="footer-email"
+              href="mailto:dogukansoysal97@gmail.com"
+            >
+              dogukansoysal97@gmail.com{' '}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a
+              className="footer-calendar"
+              href="https://calendar.app.google/rQyUUNofjUJnopXa8"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CalendarDays aria-hidden="true" size={19} /> Schedule a quick call
+            </a>
+          </div>
         </div>
         <div className="footer-bottom">
           <p>Doğukan Soysal © {new Date().getFullYear()}</p>

@@ -144,6 +144,20 @@ nav a:focus-visible,
   color: var(--accent);
 }
 
+.header-actions .schedule-action {
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 700;
+}
+
+.header-actions .schedule-action:hover,
+.header-actions .schedule-action:focus-visible {
+  color: var(--background);
+  background: #ffd06b;
+}
+
 .hero {
   min-height: 100svh;
   display: grid;
@@ -630,16 +644,44 @@ footer h2 {
   font-size: clamp(3.4rem, 8vw, 9rem);
 }
 
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 3rem;
+}
+
 .footer-email {
   display: flex;
   width: fit-content;
   align-items: center;
   gap: 0.8rem;
-  margin-top: 3rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--background);
   font-size: clamp(1rem, 2vw, 1.6rem);
   font-weight: 680;
+}
+
+.footer-calendar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.15rem;
+  border: 1px solid rgba(8, 10, 15, 0.6);
+  font-family: var(--font-space-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.footer-calendar:hover,
+.footer-calendar:focus-visible {
+  background: var(--background);
+  color: var(--accent);
 }
 
 .footer-bottom {
@@ -747,6 +789,12 @@ footer h2 {
     justify-content: center;
   }
 
+  .header-actions .schedule-action {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+  }
+
   .header-actions a span {
     position: absolute;
     width: 1px;
@@ -822,6 +870,11 @@ footer h2 {
     max-width: 100%;
     font-size: 0.92rem;
     overflow-wrap: anywhere;
+  }
+
+  .footer-actions {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .footer-bottom div {
