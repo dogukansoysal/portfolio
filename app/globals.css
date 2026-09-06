@@ -108,7 +108,7 @@ nav {
 }
 
 nav a,
-.header-contact,
+.header-actions a,
 .about-links a,
 .footer-bottom a {
   transition: color 180ms ease;
@@ -121,15 +121,27 @@ nav a:focus-visible,
   color: var(--accent);
 }
 
-.header-contact {
+.header-actions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.7vw, 1.8rem);
+}
+
+.header-actions a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--accent);
-  font-size: 0.875rem;
-  font-weight: 650;
+  gap: 0.42rem;
+  color: #c5cad3;
+  font-family: var(--font-space-mono), monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.header-actions a:hover,
+.header-actions a:focus-visible {
+  color: var(--accent);
 }
 
 .hero {
@@ -725,8 +737,23 @@ footer h2 {
 }
 
 @media (max-width: 640px) {
-  .header-contact {
-    font-size: 0.75rem;
+  .header-actions {
+    gap: 1rem;
+  }
+
+  .header-actions a {
+    min-width: 2rem;
+    min-height: 2rem;
+    justify-content: center;
+  }
+
+  .header-actions a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .hero-copy {

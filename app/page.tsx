@@ -45,9 +45,22 @@ export default function Home() {
           <a href="#expertise">Expertise</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="header-contact" href="mailto:dogukansoysal97@gmail.com">
-          Let&apos;s talk <ArrowUpRight aria-hidden="true" size={16} />
-        </a>
+        <div className="header-actions">
+          <a href="mailto:dogukansoysal97@gmail.com" aria-label="Email Doğukan Soysal">
+            <Mail aria-hidden="true" size={16} /> <span>Email</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/dogukansoysal/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Doğukan Soysal on LinkedIn"
+          >
+            <ArrowUpRight aria-hidden="true" size={16} /> <span>LinkedIn</span>
+          </a>
+          <a href="/Dogukan_Soysal_CV.pdf" download aria-label="Download résumé">
+            <Download aria-hidden="true" size={16} /> <span>Résumé</span>
+          </a>
+        </div>
       </header>
 
       <section className="hero" id="top">
