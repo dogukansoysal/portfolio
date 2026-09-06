@@ -14,7 +14,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Doğukan Soysal — Game Developer, Designer & Producer',
+  title: 'Doğukan Soysal | Game Developer, Designer & Producer',
   description:
     'Portfolio of Doğukan Soysal, a game developer, designer, and producer working across mobile, PC, and cross-platform games.',
 };

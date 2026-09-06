@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { ProjectGallery } from '@/components/project-gallery';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -47,7 +49,10 @@ export default function Home() {
           <a href="#contact">Contact</a>
         </nav>
         <div className="header-actions">
-          <a href="mailto:dogukansoysal97@gmail.com" aria-label="Email Doğukan Soysal">
+          <a
+            href="mailto:dogukansoysal97@gmail.com"
+            aria-label="Email Doğukan Soysal"
+          >
             <Mail aria-hidden="true" size={16} /> <span>Email</span>
           </a>
           <a
@@ -58,7 +63,11 @@ export default function Home() {
           >
             <ArrowUpRight aria-hidden="true" size={16} /> <span>LinkedIn</span>
           </a>
-          <a href="/Dogukan_Soysal_CV.pdf" download aria-label="Download résumé">
+          <a
+            href="/Dogukan_Soysal_CV.pdf"
+            download
+            aria-label="Download résumé"
+          >
             <Download aria-hidden="true" size={16} /> <span>Résumé</span>
           </a>
           <a
@@ -68,7 +77,8 @@ export default function Home() {
             rel="noreferrer"
             aria-label="Schedule a call with Doğukan Soysal"
           >
-            <CalendarDays aria-hidden="true" size={16} /> <span>Let&apos;s chat</span>
+            <CalendarDays aria-hidden="true" size={16} />{' '}
+            <span>Let&apos;s chat</span>
           </a>
         </div>
       </header>
@@ -86,7 +96,7 @@ export default function Home() {
           <p className="hero-title">Game Developer, Designer &amp; Producer</p>
           <p className="hero-intro">
             I create games and playable systems across mobile, PC, and
-            cross-platform projects—combining engineering, design thinking, and
+            cross-platform projects, combining engineering, design thinking, and
             practical production leadership.
           </p>
           <div className="hero-actions">
@@ -109,12 +119,13 @@ export default function Home() {
 
         <div className="hero-visual">
           <div className="portrait-frame">
-            <img
+            <Image
               src="/dogukan-soysal.jpg"
               alt="Doğukan Soysal"
               width="2400"
               height="1600"
               fetchPriority="high"
+              unoptimized
             />
             <div className="portrait-wash" />
           </div>
@@ -130,43 +141,29 @@ export default function Home() {
               <span /> Selected work
             </p>
             <h2>
-              Games worth
+              Made to
               <br />
-              opening up.
+              <span className="accent">be played.</span>
             </h2>
           </div>
           <p>
-            A focused selection of projects will live here—each one presented
-            through the decisions, systems, and production work behind it.
+            Mobile puzzles, atmospheric worlds, and everything in between. A
+            collection of games I help bring to life.
           </p>
         </div>
 
-        <div className="project-grid" aria-label="Reserved project case studies">
-          {[1, 2, 3].map((project) => (
-            <article className="project-slot" key={project}>
-              <div className="project-placeholder" aria-hidden="true">
-                <span className="corner corner-one" />
-                <span className="corner corner-two" />
-                <span className="project-cross">+</span>
-              </div>
-              <div className="project-slot-meta">
-                <span>0{project}</span>
-                <p>Case study reserved</p>
-                <span>Project selection pending</span>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectGallery />
       </section>
 
       <section className="about section" id="about">
         <div className="about-portrait">
-          <img
+          <Image
             src="/dogukan-soysal-profile.jpg"
             alt="Portrait of Doğukan Soysal"
             width="200"
             height="200"
             loading="lazy"
+            unoptimized
           />
           <span className="portrait-mark" aria-hidden="true">
             DS
@@ -240,10 +237,10 @@ export default function Home() {
           </p>
           <div className="credential-line">
             <div>
-              <h3>Lead Game Developer</h3>
+              <h3>Team Lead</h3>
               <p>RoomGames</p>
             </div>
-            <span>Game development leadership</span>
+            <span>Development · Project management · Production</span>
           </div>
         </div>
         <div className="credential-block">
@@ -267,12 +264,8 @@ export default function Home() {
           </p>
           <h2>Have a game in mind?</h2>
           <div className="footer-actions">
-            <a
-              className="footer-email"
-              href="mailto:dogukansoysal97@gmail.com"
-            >
-              dogukansoysal97@gmail.com{' '}
-              <ArrowUpRight aria-hidden="true" />
+            <a className="footer-email" href="mailto:dogukansoysal97@gmail.com">
+              dogukansoysal97@gmail.com <ArrowUpRight aria-hidden="true" />
             </a>
             <a
               className="footer-calendar"
@@ -280,7 +273,8 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              <CalendarDays aria-hidden="true" size={19} /> Schedule a quick call
+              <CalendarDays aria-hidden="true" size={19} /> Schedule a quick
+              call
             </a>
           </div>
         </div>
