@@ -39,7 +39,19 @@ Additional Steam links and roles supplied by the owner:
 
 Other descriptions are limited to what the supplied footage shows. Release dates, sales figures, engine choices and unconfirmed development credits are intentionally omitted.
 
-## Sites
+## GitHub Pages
+
+GitHub Pages serves static files and cannot run the Sites Worker. The previous branch publication had no `index.html`, causing the root URL to return 404.
+
+The `Deploy portfolio to GitHub Pages` workflow builds and publishes `dist/client` on pushes to `main`. In repository Settings > Pages, select **GitHub Actions** as the publishing source. The workflow obtains the URL prefix from Pages, so the repository site uses `/portfolio` and a custom-domain root can use an empty prefix.
+
+Use Node 22 (`.nvmrc`) and `npm run build:pages` for a local Pages build. Node 24 on Windows can hit a native shutdown assertion in the installed Vinext static exporter; the validated runtime and CI use Node 22. The build requires `index.html` and checks that all local HTML asset references resolve before deployment. It also adds `.nojekyll` for the `_next` asset directory.
+
+Pages mode uses static export with `assetPrefix`; the single page uses native anchors and does not require subpath router navigation. The installed Vinext beta's `basePath` export requests `/` instead of the prefixed route and receives 404, so it is deliberately avoided. Public images, video sources, posters and résumé links use `lib/asset-path.ts`. The build normalizes the generated asset directory for Pages' repository mount point.
+
+`npm run dev` and `npm run build` retain the local/Sites configuration and root asset URLs.
+
+## Sites connection
 
 The existing `.openai/hosting.json` identifies the original Site. On 2026-09-07, Sites returned `project_not_found` for that ID; both owner and editor discovery returned empty lists. Restore the connection to the original account/workspace before publishing. Do not register a duplicate or replace the project ID to bypass that error.
 

@@ -19,6 +19,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { projects, type Project } from '@/lib/projects';
+import { assetPath } from '@/lib/asset-path';
 
 function HoverVideo({ slug }: { slug: string }) {
   const [playing, setPlaying] = useState(false);
@@ -27,7 +28,7 @@ function HoverVideo({ slug }: { slug: string }) {
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
-      video.src = `/projects/${slug}.mp4`;
+      video.src = assetPath(`/projects/${slug}.mp4`);
       video.muted = true;
       void video.play().catch(() => {
         // Keep the poster visible if the browser blocks autoplay.
@@ -46,7 +47,7 @@ function HoverVideo({ slug }: { slug: string }) {
     <video
       ref={videoRef}
       className={`project-preview ${playing ? 'is-playing' : ''}`}
-      src={`/projects/${slug}.mp4`}
+      src={assetPath(`/projects/${slug}.mp4`)}
       autoPlay
       muted
       loop
@@ -82,7 +83,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           onBlur={() => setFocused(false)}
         >
           <Image
-            src={`/projects/${project.slug}.jpg`}
+            src={assetPath(`/projects/${project.slug}.jpg`)}
             alt={`${project.title} gameplay`}
             width={960}
             height={540}
@@ -123,8 +124,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <video
               key={project.slug}
               className="project-video"
-              src={`/projects/${project.slug}.mp4`}
-              poster={`/projects/${project.slug}.jpg`}
+              src={assetPath(`/projects/${project.slug}.mp4`)}
+              poster={assetPath(`/projects/${project.slug}.jpg`)}
               controls
               playsInline
               preload="metadata"

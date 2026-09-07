@@ -1,5 +1,8 @@
 import Image from 'next/image';
 import { ProjectGallery } from '@/components/project-gallery';
+import { assetPath } from '@/lib/asset-path';
+
+export const dynamic = 'force-static';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -64,7 +67,7 @@ export default function Home() {
             <ArrowUpRight aria-hidden="true" size={16} /> <span>LinkedIn</span>
           </a>
           <a
-            href="/Dogukan_Soysal_CV.pdf"
+            href={assetPath('/Dogukan_Soysal_CV.pdf')}
             download
             aria-label="Download résumé"
           >
@@ -105,7 +108,7 @@ export default function Home() {
             </a>
             <a
               className="button button-quiet"
-              href="/Dogukan_Soysal_CV.pdf"
+              href={assetPath('/Dogukan_Soysal_CV.pdf')}
               download
             >
               <Download aria-hidden="true" size={17} /> Download résumé
@@ -120,7 +123,7 @@ export default function Home() {
         <div className="hero-visual">
           <div className="portrait-frame">
             <Image
-              src="/dogukan-soysal.jpg"
+              src={assetPath('/dogukan-soysal.jpg')}
               alt="Doğukan Soysal"
               width="2400"
               height="1600"
@@ -158,7 +161,7 @@ export default function Home() {
       <section className="about section" id="about">
         <div className="about-portrait">
           <Image
-            src="/dogukan-soysal-profile.jpg"
+            src={assetPath('/dogukan-soysal-profile.jpg')}
             alt="Portrait of Doğukan Soysal"
             width="200"
             height="200"
@@ -294,7 +297,7 @@ export default function Home() {
             >
               <ArrowUpRight aria-hidden="true" size={18} /> LinkedIn
             </a>
-            <a href="/Dogukan_Soysal_CV.pdf" download>
+            <a href={assetPath('/Dogukan_Soysal_CV.pdf')} download>
               <Download aria-hidden="true" size={18} /> Résumé
             </a>
           </div>
