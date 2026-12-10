@@ -13,6 +13,14 @@ Use Node 22.13 or newer. Install with `npm ci`, then run `npm run dev`.
 
 ## Project content
 
+### Unlisted `/mobile` page
+
+`/mobile` is a gameplay-reel page shared directly with mobile publishers. It is not linked from the homepage and has `noindex, nofollow`. The game list is `lib/mobile-games.ts`; the cards are in `components/mobile-showcase.tsx`. Each game uses `public/mobile/<slug>.mp4` (540×810, muted H.264, fast-start) and `<slug>.jpg` (poster). These come from the web/mobile kit's 2:3 CrazyGames previews (`web-mobil-kit/indir/<slug>-vitrin/crazygames/`): 15–20 s, gameplay only, no marketing text. App Store and Google Play badges render without a link until `appStore` / `googlePlay` is set on the game. Videos load and play only while the card is on screen.
+
+`next.config.ts` uses `trailingSlash: false`: with `true`, Vinext's static export gets a 308 on any second route. Pages then serves `mobile.html` at `/mobile`.
+
+### Homepage projects
+
 Edit `lib/projects.ts` to update project descriptions, names and Steam links. The gallery is in `components/project-gallery.tsx`. Every project uses `public/projects/<slug>.jpg` and `<slug>.mp4`.
 
 The 15 recordings came from the owner's `Videos/Portfolio` folder. Web copies use H.264/AAC, fast-start MP4 and up to 720p landscape / 960p portrait. Originals are untouched. The gallery initially loads only still images. Hover or keyboard focus mounts a muted looping inline preview; leaving stops playback and releases the source. Clicking opens the full player. Poster frames are extracted from the supplied gameplay, not generated artwork.

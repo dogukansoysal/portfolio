@@ -7,7 +7,8 @@ const nextConfig: NextConfig =
         // This page uses anchor links. Avoid Vinext beta's basePath prerender
         // mismatch while keeping scripts, fonts and public assets prefixed.
         assetPrefix: process.env.NEXT_PUBLIC_BASE_PATH ?? '/portfolio',
-        trailingSlash: true,
+        // true makes the export prerender of /mobile fail with a 308 (Vinext beta).
+        trailingSlash: false,
         images: { unoptimized: true },
       }
     : {};
