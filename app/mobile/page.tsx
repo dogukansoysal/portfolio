@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Mail } from 'lucide-react';
-import { MobileShowcase } from '@/components/mobile-showcase';
-import { mobileGames } from '@/lib/mobile-games';
+import { MobileCount, MobileShowcase } from '@/components/mobile-showcase';
 
 export const dynamic = 'force-static';
 
@@ -23,7 +22,7 @@ export default function MobilePage() {
           <h1>
             Mobile Games<span className="accent">.</span>
           </h1>
-          <p>{mobileGames.length} titles · gameplay</p>
+          <MobileCount />
         </div>
       </header>
       <MobileShowcase />

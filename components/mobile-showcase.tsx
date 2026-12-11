@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { mobileGames, type MobileGame } from '@/lib/mobile-games';
+import { useEffect, useRef, useState } from 'react';
+import { gamesForView, type MobileGame } from '@/lib/mobile-games';
 import { assetPath } from '@/lib/asset-path';
 
 function AppleIcon() {
@@ -119,10 +119,26 @@ function GameCard({ game }: { game: MobileGame }) {
   );
 }
 
+// Static export: the ?for=<publisher> view is only known on the client. Render nothing until it is read, so a
+// publisher never sees (or downloads) a game its view hides.
+function useViewGames() {
+  const [games, setGames] = useState<MobileGame[] | null>(null);
+  useEffect(() => {
+    setGames(gamesForView(new URLSearchParams(window.location.search).get('for')));
+  }, []);
+  return games;
+}
+
+export function MobileCount() {
+  const games = useViewGames();
+  return <p>{games ? `${games.length} titles · gameplay` : ' '}</p>;
+}
+
 export function MobileShowcase() {
+  const games = useViewGames();
   return (
     <div className="mobile-grid">
-      {mobileGames.map((game) => (
+      {games?.map((game) => (
         <GameCard key={game.slug} game={game} />
       ))}
     </div>

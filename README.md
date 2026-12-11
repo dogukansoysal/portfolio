@@ -17,6 +17,8 @@ Use Node 22.13 or newer. Install with `npm ci`, then run `npm run dev`.
 
 `/mobile` is a gameplay-reel page shared directly with mobile publishers. It is not linked from the homepage and has `noindex, nofollow`. The game list is `lib/mobile-games.ts`; the cards are in `components/mobile-showcase.tsx`. Each game uses `public/mobile/<slug>.mp4` (540×810, muted H.264, fast-start) and `<slug>.jpg` (poster). These come from the web/mobile kit's 2:3 CrazyGames previews (`web-mobil-kit/indir/<slug>-vitrin/crazygames/`): 15–20 s, gameplay only, no marketing text. App Store and Google Play badges render without a link until `appStore` / `googlePlay` is set on the game. Videos load and play only while the card is on screen.
 
+Each publisher gets its own link, `/mobile?for=<key>` (`publisherViews` in `lib/mobile-games.ts`): the view puts its picks first and hides games whose source game that publisher owns (e.g. no Mob Control take for Voodoo). Unknown keys show every game. The grid renders after mount because a static export cannot read the query on the server.
+
 `next.config.ts` uses `trailingSlash: false`: with `true`, Vinext's static export gets a 308 on any second route. Pages then serves `mobile.html` at `/mobile`.
 
 ### Homepage projects
