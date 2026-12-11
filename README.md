@@ -19,6 +19,8 @@ Use Node 22.13 or newer. Install with `npm ci`, then run `npm run dev`.
 
 Each publisher gets its own link, `/mobile?for=<key>` (`publisherViews` in `lib/mobile-games.ts`): the view puts its picks first and hides games whose source game that publisher owns (e.g. no Mob Control take for Voodoo). Unknown keys show every game. The grid renders after mount because a static export cannot read the query on the server.
 
+`public/pitch/<game>.pdf` holds publisher pitch decks for the PC games (FRAMEOUT, DinerDeck, Exit Protocol: Emergency, Kansei Drift Racing). They are unlisted, like `/mobile`. The source is outside this repo, in the web/mobile kit's `indir/_rapor/outreach/pitch/decks.mjs`.
+
 `next.config.ts` uses `trailingSlash: false`: with `true`, Vinext's static export gets a 308 on any second route. Pages then serves `mobile.html` at `/mobile`.
 
 ### Homepage projects

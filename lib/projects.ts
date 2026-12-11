@@ -114,6 +114,7 @@ export const projects: Project[] = [
     platform: 'PC',
     genre: 'Puzzle / Escape / Horror',
     description: 'A puzzle & escape horror game.',
+    steam: 'https://store.steampowered.com/app/4610890/Exit_Protocol_Emergency/',
   },
   {
     slug: 'heaven-maybe-later',
@@ -135,6 +136,7 @@ export const projects: Project[] = [
     platform: 'PC',
     genre: 'Driving / Drift',
     description: 'An arcade drift racing game.',
+    steam: 'https://store.steampowered.com/app/4987840/Kansei_Drift_Racing/',
   },
   {
     slug: 'stickerbook',
